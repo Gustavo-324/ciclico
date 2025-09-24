@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventário Cíclico</title>
+    <link rel="stylesheet" href="style.css"
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            Inventário Cíclico
+        </div>
+        
+        <div class="form-section">
+            <div class="form-row">
+                <div class="form-group small">
+                    <label for="codigo-material">Código Material:</label>
+                    <input type="text" id="codigo-material" name="codigo-material">
+                </div>
+                <div class="form-group small">
+                    <label for="cod-esp">Cód. Esp:</label>
+                    <input type="text" id="cod-esp" name="cod-esp">
+                </div>
+                  <div class="form-group small">
+                    <label for="cod-esp">Tamanho</Nav>:</label>
+                    <input type="text" id="cod-esp" name="cod-esp">
+                </div>
+            </div>
+
+            <div class="form-row single">
+                <div class="form-group full-width">
+                    <label for="descricao">Descrição:</label>
+                    <input type="text" id="descricao" name="descricao">
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stats-item">
+                    <label for="qt-saldo-estoque">Qt. Saldo/Estoque:</label>
+                    <div class="number-input-container">
+                        <input type="number" id="qt-saldo-estoque" name="qt-saldo-estoque" class="stats-input" value="0">
+                        <div class="number-controls">
+                            <button type="button" class="number-btn increment" onclick="incrementValue('qt-saldo-estoque')"></button>
+                            <button type="button" class="number-btn decrement" onclick="decrementValue('qt-saldo-estoque')"></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-item">
+                    <label for="total-entrada">Total Entrada:</label>
+                    <div class="number-input-container">
+                        <input type="number" id="total-entrada" name="total-entrada" class="stats-input" value="0">
+                        <div class="number-controls">
+                            <button type="button" class="number-btn increment" onclick="incrementValue('total-entrada')"></button>
+                            <button type="button" class="number-btn decrement" onclick="decrementValue('total-entrada')"></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-item">
+                    <label for="total-Mapa">Total Mapa:</label>
+                    <div class="number-input-container">
+                        <input type="number" id="total-vaga" name="total-vaga" class="stats-input" value="0">
+                        <div class="number-controls">
+                            <button type="button" class="number-btn increment" onclick="incrementValue('total-vaga')"></button>
+                            <button type="button" class="number-btn decrement" onclick="decrementValue('total-vaga')"></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-item">
+                    <label for="qt-contou">Qt.Contou:</label>
+                    <div class="number-input-container">
+                        <input type="number" id="qt-contou" name="qt-contou" class="stats-input" value="0">
+                        <div class="number-controls">
+                            <button type="button" class="number-btn increment" onclick="incrementValue('qt-contou')"></button>
+                            <button type="button" class="number-btn decrement" onclick="decrementValue('qt-contou')"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button type="button" class="action-btn search-btn" onclick="buscarDados()">
+                    🔍 Buscar Dados
+                </button>
+                <button type="button" class="action-btn clear-btn" onclick="limparFiltro()">
+                    🗑️ Limpar Filtro
+                </button>
+            </div>
+
+            <div class="bottom-row">
+                <div class="bottom-item">
+                    <label for="local">Local:</label>
+                    <input type="text" id="local" name="local" class="bottom-input">
+                </div>
+                <div class="bottom-item">
+                    <label for="locais-atuais">Locais atuais:</label>
+                    <input type="text" id="locais-atuais" name="locais-atuais" class="bottom-input">
+                </div>
+            </div>
+        </div>
+    </div>
+    </body>
+    </header>
+
+    <script>
+        function incrementValue(inputId) {
+            const input = document.getElementById(inputId);
+            const currentValue = parseInt(input.value) || 0;
+            input.value = currentValue + 1;
+            
+            // Adiciona animação ao campo
+            input.style.transform = 'scale(1.02)';
+            setTimeout(() => {
+                input.style.transform = 'scale(1)';
+            }, 150);
+        }
+
+        function decrementValue(inputId) {
+            const input = document.getElementById(inputId);
+            const currentValue = parseInt(input.value) || 0;
+            if (currentValue > 0) {
+                input.value = currentValue - 1;
+            }
+            
+            // Adiciona animação ao campo
+            input.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                input.style.transform = 'scale(1)';
+            }, 150);
+        }
+
+        // Adiciona transições suaves aos inputs
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.style.transition = 'all 0.3s ease';
+            });
+        });
+    </script>
+</body>
+</html>
